@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+  <!-- Koyu arka plan (Sitenle uyumlu) -->
+  <rect width="100%" height="100%" rx="20" fill="#050505"/>
+
+  <!-- Sadece 1 ve 0'lar (Etraftaki düz çerçeve çizgisi kaldırıldı) -->
+  <g font-family="monospace, Courier, 'Courier New'" font-size="12" font-weight="900" fill="#00FF41" text-anchor="middle" dominant-baseline="middle">
+    <!-- Üst Yarısı (Artan Yoğunluk) -->
+    <text x="250" y="58">1</text>
+    <text x="250" y="72">0 0 0</text>
+    <text x="250" y="86">0 1 1 0 1</text>
+    <text x="250" y="100">1 1 1 0 1 0 1</text>
+    <text x="250" y="114">0 1 0 1 1 0 0 1 0</text>
+    <text x="250" y="128">1 0 1 0 1 0 1 1 1 0 0</text>
+    <text x="250" y="142">1 1 1 1 1 0 1 1 0 0 0 1 1</text>
+    <text x="250" y="156">1 1 0 1 0 0 1 1 1 1 0 0 1 1 1</text>
+    <text x="250" y="170">0 1 1 1 0 1 1 0 0 1 1 1 0 1 0 0 1</text>
+    <text x="250" y="184">1 0 1 1 1 1 0 1 1 0 0 1 1 0 1 0 1 1 0 1</text>
+    <text x="250" y="198">1 0 1 1 0 0 1 1 0 1 0 1 1 0 1 0 0 0 1 0 1</text>
+    <text x="250" y="212">1 0 1 0 1 0 1 0 0 1 0 1 0 1 1 0 0 1 1 0 0 1 1</text>
+    <text x="250" y="226">1 0 1 0 1 0 1 0 1 0 0 1 1 1 1 1 1 0 0 0 1 1 0 0 1</text>
+    <text x="250" y="240">0 1 1 1 0 1 1 0 0 1 1 1 0 1 1 1 1 1 1 0 0 1 1 0 1 0 1</text>
+    
+    <!-- Tam Orta Nokta (En Geniş Yoğun Sıra) -->
+    <text x="250" y="254">1 1 1 1 1 1 0 1 1 1 1 0 1 0 1 1 1 1 1 1 1 0 0 1 1 0 1 1 1</text>
+    
+    <!-- Alt Yarısı (Azalan Yoğunluk) -->
+    <text x="250" y="268">1 1 0 1 0 0 1 1 1 1 1 0 1 0 1 0 1 0 0 1 1 1 1 1 0 0 1</text>
+    <text x="250" y="282">1 0 1 1 1 1 1 0 1 0 1 0 1 1 1 1 1 1 0 0 1 1 0 1 0</text>
+    <text x="250" y="296">1 1 0 1 0 0 1 1 0 1 0 0 1 0 1 0 1 0 1 1 0 1 0 1</text>
+    <text x="250" y="310">1 1 1 1 0 0 1 0 0 1 0 0 1 0 1 0 1 1 1 0 1 1 0</text>
+    <text x="250" y="324">1 0 1 0 1 0 1 0 0 1 0 1 0 1 1 0 0 1 1 0 1</text>
+    <text x="250" y="338">1 1 1 1 1 0 1 1 1 1 1 1 1 1 0 0 1 1 0</text>
+    <text x="250" y="352">1 1 0 1 0 0 1 1 0 0 1 0 1 0 1 0 1</text>
+    <text x="250" y="366">0 0 1 0 1 0 1 0 1 0 0 0 0 1 0</text>
+    <text x="250" y="380">1 1 1 1 1 0 1 1 0 1 0</text>
+    <text x="250" y="394">1 1 1 1 1 0 1 1 0</text>
+    <text x="250" y="408">1 1 1 0 1 1 0</text>
+    <text x="250" y="422">1 1 1 0 1</text>
+    <text x="250" y="436">1 1 0</text>
+    <text x="250" y="450">1</text>
+  </g>
+</svg>

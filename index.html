@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arda Kaçar | Yazılım Geliştirici</title>
+    
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    
+    <!-- SEO ve Sosyal Medya Etiketleri -->
+    <meta name="description" content="Arda Kaçar'ın kişisel portfolyosu. Android & TV uygulamaları, React Native, FastAPI, Docker, Linux ve 42 ana eğitim müfredatı deneyimiyle uçtan uca yazılım geliştirme.">
+    <meta name="keywords" content="Arda Kaçar, Yazılım Geliştirici, Android, Kotlin, React Native, FastAPI, Python, C, C++, Linux, Docker, 42, VarıncaYaz, LiteTV">
+    <meta property="og:title" content="Arda Kaçar | Yazılım Geliştirici">
+    <meta property="og:description" content="Google Play'de yayında mobil uygulamalar, Android TV çözümleri, arka uç API mimarileri ve bilimsel simülasyon projeleri.">
+    <meta property="og:type" content="website">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: '#0a0a0a',
+                        darker: '#050505',
+                        cyan: {
+                            400: '#00f3ff',
+                            500: '#00c3cc',
+                        },
+                        purple: {
+                            400: '#b026ff',
+                            500: '#8a1ecc',
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-16px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles for Glow and Animations */
+        body {
+            background-color: #050505;
+            color: #e5e5e5;
+            overflow-x: clip;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f3ff;
+        }
+
+        /* Text Gradients */
+        .text-gradient {
+            background: linear-gradient(to right, #00f3ff, #b026ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(15, 15, 20, 0.55);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .glass-card {
+            background: rgba(20, 20, 25, 0.65);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 243, 255, 0.45);
+            box-shadow: 0 12px 32px -10px rgba(0, 243, 255, 0.25);
+        }
+
+        /* Skill Tags */
+        .skill-tag {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .skill-tag::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.2), transparent);
+            transition: all 0.5s ease;
+        }
+        .skill-tag:hover::before {
+            left: 100%;
+        }
+        .skill-tag:hover {
+            border-color: #00f3ff;
+            color: #00f3ff;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.35);
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: all 0.75s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Typing cursor */
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            background-color: #00f3ff;
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* Canvas Background */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyan-500 selection:text-white">
+
+    <!-- Particle Background -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0">
+                    <button type="button" data-scroll="hero" class="font-heading text-2xl font-bold tracking-tighter text-white cursor-pointer focus:outline-none">
+                        Arda<span class="text-cyan-400">.</span>
+                    </button>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <button type="button" data-scroll="hero" class="nav-link text-gray-300 hover:text-cyan-400 transition-colors px-3 py-2 rounded-md text-sm font-medium cursor-pointer">Ana Sayfa</button>
+                        <button type="button" data-scroll="hakkimda" class="nav-link text-gray-300 hover:text-cyan-400 transition-colors px-3 py-2 rounded-md text-sm font-medium cursor-pointer">Hakkımda</button>
+                        <button type="button" data-scroll="yetenekler" class="nav-link text-gray-300 hover:text-cyan-400 transition-colors px-3 py-2 rounded-md text-sm font-medium cursor-pointer">Yetenekler</button>
+                        <button type="button" data-scroll="projeler" class="nav-link text-gray-300 hover:text-cyan-400 transition-colors px-3 py-2 rounded-md text-sm font-medium cursor-pointer">Projeler</button>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <button type="button" data-scroll="iletisim" class="border border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-dark px-5 py-2 rounded-full transition-all duration-300 shadow-[0_0_10px_rgba(0,243,255,0.2)] hover:shadow-[0_0_20px_rgba(0,243,255,0.6)] font-medium text-sm cursor-pointer">
+                        İletişime Geç
+                    </button>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" id="mobile-menu-btn" aria-label="Menüyü aç" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-800 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-darker bg-opacity-95 backdrop-blur-lg border-b border-gray-800 absolute w-full" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <button type="button" data-scroll="hero" class="w-full text-left text-gray-300 hover:text-cyan-400 block px-3 py-2 rounded-md text-base font-medium">Ana Sayfa</button>
+                <button type="button" data-scroll="hakkimda" class="w-full text-left text-gray-300 hover:text-cyan-400 block px-3 py-2 rounded-md text-base font-medium">Hakkımda</button>
+                <button type="button" data-scroll="yetenekler" class="w-full text-left text-gray-300 hover:text-cyan-400 block px-3 py-2 rounded-md text-base font-medium">Yetenekler</button>
+                <button type="button" data-scroll="projeler" class="w-full text-left text-gray-300 hover:text-cyan-400 block px-3 py-2 rounded-md text-base font-medium">Projeler</button>
+                <button type="button" data-scroll="iletisim" class="w-full text-left text-cyan-400 block px-3 py-2 rounded-md text-base font-medium">İletişime Geç</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- Abstract glowing blobs -->
+        <div class="absolute top-1/4 left-1/4 w-72 h-72 bg-purple-500 rounded-full mix-blend-screen filter blur-[120px] opacity-30 animate-blob"></div>
+        <div class="absolute top-1/3 right-1/4 w-72 h-72 bg-cyan-500 rounded-full mix-blend-screen filter blur-[120px] opacity-30 animate-blob"></div>
+        <div class="absolute -bottom-8 left-1/2 w-72 h-72 bg-blue-500 rounded-full mix-blend-screen filter blur-[120px] opacity-25 animate-blob"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass border border-cyan-500/30 text-cyan-400 text-xs md:text-sm font-medium tracking-wide mb-6 reveal">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                Google Play'de yayında mobil uygulamalar &amp; uçtan uca yazılım projeleri
+            </div>
+            <h1 class="text-5xl md:text-7xl font-heading font-extrabold text-white mb-6 tracking-tight reveal">
+                Merhaba, Ben <br class="md:hidden">
+                <span class="text-gradient">Arda Kaçar</span>
+            </h1>
+            <div class="text-xl md:text-2xl text-gray-300 font-light mb-10 h-8 reveal">
+                <span id="typed-text"></span><span class="cursor">&nbsp;</span>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal">
+                <button type="button" data-scroll="projeler" class="w-full sm:w-auto bg-cyan-500 hover:bg-cyan-400 text-dark font-semibold px-8 py-3 rounded-full transition-all duration-300 shadow-[0_0_15px_rgba(0,243,255,0.4)] hover:shadow-[0_0_25px_rgba(0,243,255,0.7)] cursor-pointer">
+                    Projelerimi İncele
+                </button>
+                <button type="button" data-scroll="hakkimda" class="w-full sm:w-auto glass text-white hover:text-cyan-400 font-semibold px-8 py-3 rounded-full transition-all duration-300 cursor-pointer">
+                    Hakkımda
+                </button>
+            </div>
+        </div>
+        
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <button type="button" data-scroll="hakkimda" aria-label="Hakkımda bölümüne in" class="text-gray-500 hover:text-cyan-400 transition-colors cursor-pointer">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Hakkımda Section -->
+    <section id="hakkimda" class="py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex flex-col items-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold text-white mb-2">Hakkımda</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Visual side -->
+                <div class="relative reveal animate-float flex justify-center">
+                    <div class="w-64 h-64 md:w-80 md:h-80 rounded-full glass flex items-center justify-center relative border border-gray-700 shadow-[0_0_30px_rgba(0,0,0,0.5)]">
+                        <!-- Orbiting tech icons -->
+                        <div class="absolute w-full h-full animate-spin" style="animation-duration: 20s;">
+                            <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-12 h-12 glass rounded-full flex items-center justify-center text-cyan-400 shadow-[0_0_10px_rgba(0,243,255,0.3)]" style="animation: spin 20s linear infinite reverse;">
+                                <i class="fa-brands fa-android text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="absolute w-full h-full animate-spin" style="animation-duration: 25s; animation-direction: reverse;">
+                            <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-1/2 w-12 h-12 glass rounded-full flex items-center justify-center text-purple-400 shadow-[0_0_10px_rgba(176,38,255,0.3)]" style="animation: spin 25s linear infinite;">
+                                <i class="fa-brands fa-python text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="absolute w-full h-full animate-spin" style="animation-duration: 30s;">
+                            <div class="absolute top-1/2 right-0 transform translate-x-1/2 -translate-y-1/2 w-11 h-11 glass rounded-full flex items-center justify-center text-blue-400 shadow-[0_0_10px_rgba(59,130,246,0.3)]" style="animation: spin 30s linear infinite reverse;">
+                                <i class="fa-brands fa-docker text-lg"></i>
+                            </div>
+                        </div>
+                        <!-- Inner Icon -->
+                        <i class="fa-solid fa-terminal text-6xl text-gray-300"></i>
+                    </div>
+                </div>
+
+                <!-- Text side -->
+                <div class="space-y-6 text-gray-300 text-lg leading-relaxed reveal">
+                    <p>
+                        Ben <strong class="text-white font-semibold">Arda Kaçar</strong>. İstanbul'da yaşayan bir yazılım geliştiriciyim.
+                        Fikirden ürünleşmeye kadar mobil uygulama, Android TV, arka uç API servisleri ve konteynerize sistem mimarileri geliştiriyorum.
+                        <span class="text-cyan-400 font-medium">Google Play Store'da yayında</span> olan kendi uygulamalarım bulunuyor.
+                    </p>
+                    <p>
+                        İstanbul Atlas Üniversitesi Bilgisayar Mühendisliği son sınıf müfredatını ve uluslararası
+                        <strong class="text-white font-semibold">42 ana eğitim müfredatını</strong> birlikte yürütüyorum.
+                        Pratik mühendisliğe, temiz mimariye, test edilebilir koda ve gerçek kullanıcıya ulaşan ürünler çıkarmaya odaklanıyorum.
+                    </p>
+                    <div class="glass p-6 rounded-2xl border border-gray-800 mt-6 space-y-4">
+                        <h3 class="text-white font-heading font-semibold flex items-center gap-2">
+                            <i class="fa-solid fa-layer-group text-purple-400"></i> Çalışma Alanlarım
+                        </h3>
+                        <p class="text-base">
+                            <span class="text-cyan-400 font-medium">Mobil &amp; Android TV:</span> Kotlin, Media3 ExoPlayer, Room, Paging 3 ve React Native (Expo) ile performans odaklı, mağazaya hazır uygulamalar.
+                        </p>
+                        <p class="text-base">
+                            <span class="text-purple-400 font-medium">Backend, Veri &amp; Simülasyon:</span> Python, FastAPI, Docker, WSL2 ve Linux ortamlarında ölçeklenebilir servisler ve bilimsel simülasyonlar.
+                        </p>
+                        <p class="text-base">
+                            <span class="text-emerald-400 font-medium">42 Ekolü &amp; Sistem Mühendisliği:</span> Öğretmensiz, akran öğrenmesine dayalı proje geliştirme kültürüyle C, C++, Python, Linux, ağ programlama ve konteyner teknolojilerinde çok yönlü deneyim.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Yetenekler Section -->
+    <section id="yetenekler" class="py-24 relative z-10 bg-darker">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex flex-col items-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold text-white mb-2">Yetenekler</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-purple-500 to-cyan-400 rounded-full"></div>
+                <p class="text-gray-400 mt-4 text-center max-w-2xl">
+                    Aktif projelerimde kullandığım diller, platformlar ve mühendislik araçları.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4 max-w-5xl mx-auto reveal">
+                <div class="skill-tag glass px-6 py-3 rounded-full flex items-center gap-3 border border-gray-700 cursor-default">
+                    <i class="fa-brands fa-android text-xl text-emerald-400"></i>
+                    <span class="font-medium text-gray-200">Kotlin &amp; Android</span>
+                </div>
+                <div class="skill-tag glass px-6 py-3 rounded-full flex items-center gap-3 border border-gray-700 cursor-default">
+                    <i class="fa-solid fa-play text-lg text-cyan-400"></i>
+                    <span class="font-medium text-gray-200">Media3 ExoPlayer</span>
+                </div>
+                <div class="skill-tag glass px-6 py-3 rounded-full flex items-center gap-3 border border-gray-700 cursor-default">
+                    <i class="fa-brands fa-react text-xl text-sky-400"></i>
+                    <span class="font-medium text-gray-200">React Native (Expo)</span>
+                </div>
+                <div class="skill-tag glass px-6 py-3 rounded-full flex items-center gap-3 border border-gray-700 cursor-default">
+                    <i class="fa-brands fa-python text-xl text-yellow-400"></i>
+                    <span class="font-medium text-gray-200">Python</span>
+                </div>
+                <div class="skill-tag glass px-6 py-3 rounded-full flex items-center gap-3 border border-gray-700 cursor-default">
+                    <i class="fa-solid fa-bolt text-lg text-teal-400"></i>
+                    <span class="font-medium text-gray-200">FastAPI</span>
+                </div>
+                <div class="skill-tag glass px-6 py-3 rounded-full flex items-center gap-3 border border-gray-700 cursor-default">
+                    <i class="fa-solid fa-c text-xl text-blue-400"></i>
+                    <span class="font-medium text-gray-200">C / C++</span>
+                </div>
+                <div class="skill-tag glass px-6 py-3 rounded-full flex items-center gap-3 border border-gray-700 cursor-default">
+                    <i class="fa-brands fa-linux text-xl text-gray-200"></i>
+                    <span class="font-medium text-gray-200">Linux</span>
+                </div>
+                <div class="skill-tag glass px-6 py-3 rounded-full flex items-center gap-3 border border-gray-700 cursor-default">
+                    <i class="fa-brands fa-docker text-xl text-blue-500"></i>
+                    <span class="font-medium text-gray-200">Docker</span>
+                </div>
+                <div class="skill-tag glass px-6 py-3 rounded-full flex items-center gap-3 border border-gray-700 cursor-default">
+                    <i class="fa-solid fa-database text-lg text-purple-400"></i>
+                    <span class="font-medium text-gray-200">SQLite &amp; Room</span>
+                </div>
+                <div class="skill-tag glass px-6 py-3 rounded-full flex items-center gap-3 border border-gray-700 cursor-default">
+                    <i class="fa-solid fa-microchip text-lg text-orange-400"></i>
+                    <span class="font-medium text-gray-200">Gömülü Sistemler</span>
+                </div>
+                <div class="skill-tag glass px-6 py-3 rounded-full flex items-center gap-3 border border-gray-700 cursor-default">
+                    <i class="fa-brands fa-git-alt text-xl text-red-500"></i>
+                    <span class="font-medium text-gray-200">Git</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projeler Section -->
+    <section id="projeler" class="py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex flex-col items-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold text-white mb-2">Projeler</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full"></div>
+                <p class="text-gray-400 mt-4 text-center max-w-2xl">
+                    Yayınlanan mobil uygulamalar, mühendislik projeleri ve 42 eğitim sürecim.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1: VarıncaYaz (AIASD) -->
+                <div class="glass-card rounded-2xl overflow-hidden group reveal flex flex-col">
+                    <div class="h-44 bg-gray-900 relative overflow-hidden flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-br from-emerald-900/45 via-cyan-900/20 to-transparent"></div>
+                        <span class="absolute top-3 right-3 text-[11px] font-semibold px-2.5 py-1 bg-emerald-500/20 text-emerald-300 rounded-full border border-emerald-500/30">
+                            <i class="fa-brands fa-google-play mr-1"></i> Yayında
+                        </span>
+                        <i class="fa-solid fa-shield-heart text-6xl text-emerald-400/70 group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <div class="p-7 flex flex-col flex-1">
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs font-semibold px-2 py-1 bg-sky-500/10 text-sky-400 rounded border border-sky-500/20">React Native</span>
+                            <span class="text-xs font-semibold px-2 py-1 bg-teal-500/10 text-teal-400 rounded border border-teal-500/20">FastAPI</span>
+                            <span class="text-xs font-semibold px-2 py-1 bg-emerald-500/10 text-emerald-400 rounded border border-emerald-500/20">AIASD</span>
+                        </div>
+                        <h3 class="text-xl font-heading font-bold text-white mb-3 group-hover:text-emerald-400 transition-colors">VarıncaYaz (SafeStep)</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-1">
+                            AIASD projesi kapsamında geliştirip Google Play Store'da yayınladığım zamanlayıcı tabanlı güvenlik asistanı. Sürekli GPS takibi yerine sunucu geri sayımı kullanır; &ldquo;Güvenle Vardım&rdquo; onayı gelmezse veya panik butonuna basılırsa Push, Telegram ve e-posta ile son bilinen konumu acil durum kişilerine iletir.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-4">
+                            <a href="https://play.google.com/store/apps/details?id=com.ardakacar.varincayaz" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-medium text-emerald-400 hover:text-emerald-300">
+                                <i class="fa-brands fa-google-play mr-2"></i> Google Play
+                            </a>
+                            <a href="https://varincayaz-api.onrender.com/web/login.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-medium text-gray-300 hover:text-white">
+                                Web İstemci <i class="fa-solid fa-arrow-up-right-from-square ml-1.5 text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: LiteTV (IPTV) -->
+                <div class="glass-card rounded-2xl overflow-hidden group reveal flex flex-col">
+                    <div class="h-44 bg-gray-900 relative overflow-hidden flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-br from-cyan-900/50 via-purple-900/20 to-transparent"></div>
+                        <span class="absolute top-3 right-3 text-[11px] font-semibold px-2.5 py-1 bg-cyan-500/20 text-cyan-300 rounded-full border border-cyan-500/30">
+                            <i class="fa-brands fa-google-play mr-1"></i> Mobil &amp; TV
+                        </span>
+                        <i class="fa-solid fa-tv text-6xl text-cyan-400/70 group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <div class="p-7 flex flex-col flex-1">
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs font-semibold px-2 py-1 bg-emerald-500/10 text-emerald-400 rounded border border-emerald-500/20">Kotlin</span>
+                            <span class="text-xs font-semibold px-2 py-1 bg-cyan-500/10 text-cyan-400 rounded border border-cyan-500/20">Media3</span>
+                            <span class="text-xs font-semibold px-2 py-1 bg-purple-500/10 text-purple-400 rounded border border-purple-500/20">Room / Paging 3</span>
+                        </div>
+                        <h3 class="text-xl font-heading font-bold text-white mb-3 group-hover:text-cyan-400 transition-colors">LiteTV — IPTV Oynatıcı</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-1">
+                            Android telefon, tablet ve Android TV için geliştirdiğim hafif (~3 MB) IPTV medya oynatıcı. Xtream &amp; M3U akışlı ayrıştırma, izole çoklu hesap veritabanları, Mobil PiP (küçük pencere), TV kumanda (D-Pad) odak yönetimi, 1-tık yasal Demo modu ve UDP/Bulut eşzamanlı oynatma kilidi içerir.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-4">
+                            <a href="https://play.google.com/store/apps/details?id=com.litetv.player" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-medium text-cyan-400 hover:text-cyan-300">
+                                <i class="fa-brands fa-google-play mr-2"></i> Google Play
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: FlyBrain -->
+                <div class="glass-card rounded-2xl overflow-hidden group reveal flex flex-col">
+                    <div class="h-44 bg-gray-900 relative overflow-hidden flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-br from-purple-900/45 via-blue-900/20 to-transparent"></div>
+                        <span class="absolute top-3 right-3 text-[11px] font-semibold px-2.5 py-1 bg-purple-500/20 text-purple-300 rounded-full border border-purple-500/30">
+                            Bitirme Projesi
+                        </span>
+                        <i class="fa-solid fa-brain text-6xl text-purple-400/70 group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <div class="p-7 flex flex-col flex-1">
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs font-semibold px-2 py-1 bg-yellow-500/10 text-yellow-400 rounded border border-yellow-500/20">Python</span>
+                            <span class="text-xs font-semibold px-2 py-1 bg-blue-500/10 text-blue-400 rounded border border-blue-500/20">Docker</span>
+                            <span class="text-xs font-semibold px-2 py-1 bg-purple-500/10 text-purple-400 rounded border border-purple-500/20">NumPy</span>
+                        </div>
+                        <h3 class="text-xl font-heading font-bold text-white mb-3 group-hover:text-purple-400 transition-colors">Meyve Sineği Beyin Simülasyonu</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-1">
+                            FlyWire konnektomu (~127 bin aktif nöron) üzerinde çalışan spiking (LIF) beyin simülasyonu. Shiu ve ark. (2024, Nature) modelini Docker içinde yeniden üretilebilir hale getirip duyu uyarımı, nörotransmitter kontrolü ve lezyon deneyleri yapılabilen etkileşimli bir arayüz geliştirdim.
+                        </p>
+                        <a href="https://github.com/ardakacar17" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-medium text-purple-400 hover:text-purple-300">
+                            GitHub'da İncele <i class="fa-brands fa-github ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 4: 42 Main Curriculum -->
+                <div class="glass-card rounded-2xl overflow-hidden group reveal flex flex-col">
+                    <div class="h-44 bg-gray-900 relative overflow-hidden flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-br from-gray-700/45 to-transparent"></div>
+                        <span class="text-7xl font-bold text-white/25 group-hover:scale-110 transition-transform duration-500 font-heading select-none">42</span>
+                    </div>
+                    <div class="p-7 flex flex-col flex-1">
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs font-semibold px-2 py-1 bg-gray-500/15 text-gray-300 rounded border border-gray-500/25">C / C++</span>
+                            <span class="text-xs font-semibold px-2 py-1 bg-yellow-500/10 text-yellow-400 rounded border border-yellow-500/20">Python</span>
+                            <span class="text-xs font-semibold px-2 py-1 bg-blue-500/10 text-blue-400 rounded border border-blue-500/20">Linux &amp; Docker</span>
+                        </div>
+                        <h3 class="text-xl font-heading font-bold text-white mb-3 group-hover:text-white transition-colors">42 Ana Eğitim Müfredatı</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-1">
+                            Öğretmensiz, dersliksiz ve tamamen <strong class="text-gray-200 font-medium">akran öğrenmesine (peer-to-peer)</strong> dayalı proje tabanlı mühendislik eğitimi. Güncel ana müfredat yalnızca C ile sınırlı değil; C/C++ algoritmaları ve düşük seviyeli sistemlerden başlayarak Python ve nesne yönelimli tasarım, Linux &amp; ağ programlama, eşzamanlılık, Docker/konteynerleştirme, web/veritabanı mimarileri ve yapay zeka modüllerine uzanıyor. Bu süreçte kendi kendine araştırarak sıfırdan mimari kurma, katı kod kalitesi ve akran değerlendirmesiyle teknik iletişim becerileri kazanıyorum.
+                        </p>
+                        <a href="https://github.com/ardakacar17" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-medium text-gray-300 hover:text-white">
+                            GitHub'da İncele <i class="fa-brands fa-github ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 5: Embedded System -->
+                <div class="glass-card rounded-2xl overflow-hidden group reveal flex flex-col">
+                    <div class="h-44 bg-gray-900 relative overflow-hidden flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-br from-orange-900/40 via-amber-900/20 to-transparent"></div>
+                        <i class="fa-solid fa-microchip text-6xl text-orange-400/70 group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <div class="p-7 flex flex-col flex-1">
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs font-semibold px-2 py-1 bg-orange-500/10 text-orange-400 rounded border border-orange-500/20">Arduino / C</span>
+                            <span class="text-xs font-semibold px-2 py-1 bg-amber-500/10 text-amber-400 rounded border border-amber-500/20">Analog Devre</span>
+                        </div>
+                        <h3 class="text-xl font-heading font-bold text-white mb-3 group-hover:text-orange-400 transition-colors">Hassas Ağırlık Ölçüm Sistemi</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-1">
+                            0–5000 g aralığında piezoelektrik eşdeğer sensör modellemesi, LM741 evirmeyen yükseltici, RC alçak geçiren filtre, 20 örnekli yazılımsal ortalama filtresi, 16x2 paralel LCD ve aşırı yük alarmı içeren gömülü sistem simülasyonu ve hata analizi çalışması (%99.9 doğruluk).
+                        </p>
+                        <a href="https://github.com/ardakacar17" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-medium text-orange-400 hover:text-orange-300">
+                            GitHub'da İncele <i class="fa-brands fa-github ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 6: Android ARM64 Optimization -->
+                <div class="glass-card rounded-2xl overflow-hidden group reveal flex flex-col">
+                    <div class="h-44 bg-gray-900 relative overflow-hidden flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-br from-rose-900/40 via-purple-900/20 to-transparent"></div>
+                        <i class="fa-solid fa-gauge-high text-6xl text-rose-400/70 group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <div class="p-7 flex flex-col flex-1">
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs font-semibold px-2 py-1 bg-rose-500/10 text-rose-400 rounded border border-rose-500/20">ARM64 / IL2CPP</span>
+                            <span class="text-xs font-semibold px-2 py-1 bg-cyan-500/10 text-cyan-400 rounded border border-cyan-500/20">OpenGL ES</span>
+                        </div>
+                        <h3 class="text-xl font-heading font-bold text-white mb-3 group-hover:text-rose-400 transition-colors">Modern Android Uyumluluk Çalışmaları</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-1">
+                            Eski nesil mobil uygulamaların modern ARM64 mimarisine ve güncel Android sürümlerine uyarlanması üzerine teknik çalışmalar. Gerçek cihazda (Galaxy S25+, Android 17) sabit 60 FPS, düşük GPU yükü, 19.5:9 ekran uyumu ve sıfır çökme hedefiyle performans profilleme ve hata ayıklama.
+                        </p>
+                        <a href="https://github.com/ardakacar17" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-medium text-rose-400 hover:text-rose-300">
+                            GitHub'da İncele <i class="fa-brands fa-github ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- İletişim / Footer Section -->
+    <footer id="iletisim" class="relative z-10 bg-darker border-t border-gray-900 pt-20 pb-10">
+        <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center reveal">
+            <h2 class="text-3xl md:text-5xl font-heading font-bold text-white mb-6">Birlikte Çalışalım</h2>
+            <p class="text-gray-400 mb-10 max-w-2xl mx-auto text-lg">
+                Mobil uygulama, Android TV, backend mimarisi veya mühendislik projeleri hakkında konuşmak isterseniz bana her zaman ulaşabilirsiniz.
+            </p>
+            
+            <a href="mailto:ardakacar2004@gmail.com" class="inline-block bg-transparent border-2 border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-dark font-bold text-lg px-10 py-4 rounded-full transition-all duration-300 shadow-[0_0_15px_rgba(0,243,255,0.2)] hover:shadow-[0_0_30px_rgba(0,243,255,0.6)] mb-16">
+                Bana Ulaşın
+            </a>
+            
+            <div class="flex justify-center space-x-6 mb-8">
+                <a href="https://github.com/ardakacar17" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-12 h-12 glass rounded-full flex items-center justify-center text-gray-400 hover:text-cyan-400 hover:border-cyan-400 transition-all duration-300 hover:scale-110">
+                    <i class="fa-brands fa-github text-xl"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/arda-kaçar-6a914a363?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-12 h-12 glass rounded-full flex items-center justify-center text-gray-400 hover:text-blue-500 hover:border-blue-500 transition-all duration-300 hover:scale-110">
+                    <i class="fa-brands fa-linkedin-in text-xl"></i>
+                </a>
+                <a href="https://www.instagram.com/ardakcr1704?srtk=MWM4dDllbjd3azk4dQ==" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-12 h-12 glass rounded-full flex items-center justify-center text-gray-400 hover:text-purple-500 hover:border-purple-500 transition-all duration-300 hover:scale-110">
+                    <i class="fa-brands fa-instagram text-xl"></i>
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=com.ardakacar.varincayaz" target="_blank" rel="noopener noreferrer" aria-label="Google Play" class="w-12 h-12 glass rounded-full flex items-center justify-center text-gray-400 hover:text-emerald-400 hover:border-emerald-400 transition-all duration-300 hover:scale-110">
+                    <i class="fa-brands fa-google-play text-lg"></i>
+                </a>
+            </div>
+            
+            <p class="text-gray-600 text-sm">
+                &copy; <span id="year"></span> Arda Kaçar. Tüm hakları saklıdır.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Hash'siz temiz URL ile yumuşak kaydırma
+        function scrollToSection(sectionId) {
+            const target = document.getElementById(sectionId);
+            if (!target) return;
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (window.location.hash) {
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+        }
+
+        document.querySelectorAll('[data-scroll]').forEach(el => {
+            el.addEventListener('click', (e) => {
+                e.preventDefault();
+                const id = el.getAttribute('data-scroll');
+                scrollToSection(id);
+                const mobileMenu = document.getElementById('mobile-menu');
+                if (mobileMenu) mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Sayfa eski bir #hash ile açılırsa hedefe kaydırıp URL'deki # işaretini temizle
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.location.hash) {
+                const targetId = window.location.hash.substring(1);
+                const target = document.getElementById(targetId);
+                if (target) {
+                    setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+                }
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+        });
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+
+        // Typing Effect Setup
+        const texts = [
+            "Yazılım Geliştirici",
+            "Android & TV Uygulama Geliştirici",
+            "Full-Stack & Sistem Mühendisi"
+        ];
+        let count = 0;
+        let index = 0;
+        let currentText = '';
+        let letter = '';
+        let isDeleting = false;
+
+        function type() {
+            if (count === texts.length) {
+                count = 0;
+            }
+            currentText = texts[count];
+
+            if (isDeleting) {
+                letter = currentText.slice(0, --index);
+            } else {
+                letter = currentText.slice(0, ++index);
+            }
+
+            document.getElementById('typed-text').textContent = letter;
+
+            let typeSpeed = isDeleting ? 45 : 85;
+
+            if (!isDeleting && letter.length === currentText.length) {
+                typeSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && letter.length === 0) {
+                isDeleting = false;
+                count++;
+                typeSpeed = 400;
+            }
+            setTimeout(type, typeSpeed);
+        }
+        setTimeout(type, 800);
+
+        // Scroll Reveal Animations
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 80;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+        window.addEventListener('scroll', reveal);
+        reveal();
+
+        // Canvas Particle Network Background
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        let width, height;
+        let particles = [];
+        const mouse = { x: null, y: null, radius: 150 };
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.x;
+            mouse.y = e.y;
+        });
+
+        function initCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            particles = [];
+            
+            const numberOfParticles = Math.min((width * height) / 16000, 90);
+            for (let i = 0; i < numberOfParticles; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.size = Math.random() * 2 + 0.5;
+                this.density = (Math.random() * 30) + 1;
+                this.vx = (Math.random() - 0.5) * 0.45;
+                this.vy = (Math.random() - 0.5) * 0.45;
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(0, 243, 255, 0.45)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.closePath();
+                ctx.fill();
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.x < 0 || this.x > width) this.vx = -this.vx;
+                if (this.y < 0 || this.y > height) this.vy = -this.vy;
+
+                if (mouse.x != null) {
+                    const dx = mouse.x - this.x;
+                    const dy = mouse.y - this.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance > 0 && distance < mouse.radius) {
+                        const force = (mouse.radius - distance) / mouse.radius;
+                        this.x -= (dx / distance) * force * this.density * 0.2;
+                        this.y -= (dy / distance) * force * this.density * 0.2;
+                    }
+                }
+            }
+        }
+
+        function connectParticles() {
+            for (let a = 0; a < particles.length; a++) {
+                for (let b = a + 1; b < particles.length; b++) {
+                    const dx = particles[a].x - particles[b].x;
+                    const dy = particles[a].y - particles[b].y;
+                    const distance = dx * dx + dy * dy;
+
+                    if (distance < 12000) {
+                        const opacityValue = 1 - (distance / 12000);
+                        ctx.strokeStyle = `rgba(176, 38, 255, ${opacityValue * 0.18})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[a].x, particles[a].y);
+                        ctx.lineTo(particles[b].x, particles[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animateCanvas() {
+            requestAnimationFrame(animateCanvas);
+            ctx.clearRect(0, 0, width, height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+            }
+            connectParticles();
+        }
+
+        initCanvas();
+        animateCanvas();
+
+        window.addEventListener('resize', initCanvas);
+        window.addEventListener('mouseout', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+    </script>
+</body>
+</html>
